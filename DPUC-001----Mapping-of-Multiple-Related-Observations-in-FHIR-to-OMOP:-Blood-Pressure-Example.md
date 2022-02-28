@@ -84,5 +84,6 @@ This is the snippet that will be used in the example
 	}
 
 
+
 END CODE 
 
