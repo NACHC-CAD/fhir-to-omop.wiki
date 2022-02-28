@@ -89,12 +89,12 @@ END CODE
 The coding of the category section (shown below) is used to map the resource into either an OMOP Observation or Measurement.  
 
 
-		"code": "55284-4",
-		"display": "Blood Pressure",
-		"system": "http://loinc.org"
+	"code": "55284-4",
+	"display": "Blood Pressure",
+	"system": "http://loinc.org"
 
 
-If the code is "laboratory" or "vital-signs" the resource is mapped to the OMOP Measurement tables.  Otherwise the resource is mapped to the OMOP Observation tables.  In this case since the categorization code is "vital-signs" the resource is mapped to the Measurement tables.  
+If the code is "laboratory" or "vital-signs" the resource is mapped to the OMOP Measurement tables.  Otherwise the resource is mapped to the OMOP Observation tables.  In this case, since the categorization code is "vital-signs" the resource is mapped to the Measurement tables.  
 
 The category code, display, and system are not specifically captured.  Categorizations such as these are made using the hierarchies defined in the terminologies used to define concepts and hierarchies (e.g. LOINC in this case).  
 
