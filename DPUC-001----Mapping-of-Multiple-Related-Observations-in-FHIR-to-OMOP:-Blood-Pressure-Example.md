@@ -115,7 +115,18 @@ The MEASUREMENT_ID for this code will be used as the MEASUREMENT_EVENT_ID values
 ### Component
 A record in the MEASUREMENT table is created for each of the component elements.  the MEASUREMENT_ID of the record created for the category element is used as the MEASUREMENT_EVENT_ID for this record.  The CONCEPT_ID for the CONCEPT record matching the sql shown below is used for the MEAS_EVENT_FIELD_CONCEPT_ID.  
 
-	select concept_id from concept where lower(concept_name) = 'measurement.measurement_id' and domain_id = 'Metadata' and vocabulary_id = 'CDM' and concept_code = 'CDM776'
+
+	select 
+	  concept_id 
+	from 
+	  concept 
+	where 1=1 
+	  and lower(concept_name) = 'measurement.measurement_id' 
+	  and domain_id = 'Metadata' 
+	  and vocabulary_id = 'CDM' 
+	  and concept_code = 'CDM776'
+
+
 
 
 
