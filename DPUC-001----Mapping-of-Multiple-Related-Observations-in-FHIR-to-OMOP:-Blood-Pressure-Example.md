@@ -83,7 +83,7 @@ This is the snippet that will be used in the example
 		}
 	}
 
-END CODE 
+
 ## Parsing and Mapping
 ### Category
 The coding of the category section (shown below) is used to map the resource into either an OMOP Observation or Measurement.  
@@ -102,12 +102,21 @@ If the code is "laboratory" or "vital-signs" the resource is mapped to the OMOP 
 
 The category code, display, and system are not specifically captured.  Categorizations such as these are made using the hierarchies defined in the terminologies used to define concepts and hierarchies (e.g. LOINC in this case).  
 
+### Code
 The code section is used to create a single record in MEASUREMENT. If the give system/code is a standard concept or maps to a standard concept the standard concept is used.  If not the non standard concept is used.  If none of these are found a new concept with a concept id > 1e9 is created.  In this case a non-standard concept is found and used for the MEASUREMENT_CONCEPT_ID value.  
 
 
 	"code": "55284-4",
 	"display": "Blood Pressure",
 	"system": "http://loinc.org"
+
+The MEASUREMENT_ID for this code will be used as the MEASUREMENT_EVENT_ID values for the MEASUREMENT records created for each of the component elements.
+
+### Component
+A record in the MEASUREMENT table is created for each of the component elements.  the MEASUREMENT_ID of the record created for the category element is used as the MEASUREMENT_EVENT_ID for this record.  The CONCEPT_ID for the CONCEPT record matching the sql shown below is used for the MEAS_EVENT_FIELD_CONCEPT_ID.  
+
+	select concept_id from concept where lower(concept_name) = 'measurement.measurement_id' and domain_id = 'Metadata' and vocabulary_id = 'CDM' and concept_code = 'CDM776'
+
 
 
 
