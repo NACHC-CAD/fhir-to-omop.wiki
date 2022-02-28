@@ -87,6 +87,8 @@ END CODE
 ## Parsing and Mapping
 ### Category
 The coding of the category section (shown below) is used to map the resource into either an OMOP Observation or Measurement.  
+
+
 		"code": "55284-4",
 		"display": "Blood Pressure",
 		"system": "http://loinc.org"
