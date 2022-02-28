@@ -87,9 +87,10 @@ END CODE
 ## Parsing and Mapping
 ### Category
 The coding of the category section (shown below) is used to map the resource into either an OMOP Observation or Measurement.  
-`"code": "vital-signs",`
-`"display": "vital-signs",`
-`"system": "http://hl7.org/fhir/observation-category"`
+		"code": "55284-4",
+		"display": "Blood Pressure",
+		"system": "http://loinc.org"
+
 
 If the code is "laboratory" or "vital-signs" the resource is mapped to the OMOP Measurement tables.  Otherwise the resource is mapped to the OMOP Observation tables.  In this case since the categorization code is "vital-signs" the resource is mapped to the Measurement tables.  
 
