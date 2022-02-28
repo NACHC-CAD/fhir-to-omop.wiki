@@ -89,14 +89,25 @@ END CODE
 The coding of the category section (shown below) is used to map the resource into either an OMOP Observation or Measurement.  
 
 
-	"code": "55284-4",
-	"display": "Blood Pressure",
-	"system": "http://loinc.org"
 
 
 If the code is "laboratory" or "vital-signs" the resource is mapped to the OMOP Measurement tables.  Otherwise the resource is mapped to the OMOP Observation tables.  In this case, since the categorization code is "vital-signs" the resource is mapped to the Measurement tables.  
 
+
+	"code": "vital-signs",
+	"display": "vital-signs",
+	"system": "http://hl7.org/fhir/observation-category"
+
+
+
 The category code, display, and system are not specifically captured.  Categorizations such as these are made using the hierarchies defined in the terminologies used to define concepts and hierarchies (e.g. LOINC in this case).  
+
+The code section is used to create a single record in MEASUREMENT. If the give system/code is a standard concept or maps to a standard concept the standard concept is used.  If not the non standard concept is used.  If none of these are found a new concept with a concept id > 1e9 is created.  In this case a non-standard concept is found and used for the MEASUREMENT_CONCEPT_ID value.  
+
+
+	"code": "55284-4",
+	"display": "Blood Pressure",
+	"system": "http://loinc.org"
 
 
 
